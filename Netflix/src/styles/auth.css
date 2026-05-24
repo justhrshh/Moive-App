@@ -1,0 +1,324 @@
+.auth-container{
+    width:100%;
+    height:100vh;
+
+    background:#eef1ff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:140px;
+    height:550px;
+
+    background:white;
+
+    border-radius:0px 0 0 45px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-around;
+    align-items:center;
+
+    padding:30px 0;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.logo{
+    width:55px;
+    height:55px;
+
+    border-radius:15px;
+
+    background:#4c6fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:28px;
+    font-weight:bold;
+}
+
+.sidebar-icons{
+    display:flex;
+    flex-direction:column;
+    
+    gap:100px;
+}
+
+.sidebar-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+
+    cursor:pointer;
+
+    color:#8d8d8d;
+
+    transition:0.3s;
+}
+
+
+
+.sidebar-item p{
+    font-size:18px;
+    font-weight:600;
+}
+
+.sidebar-item.active{
+    color:#4c6fff;
+}
+
+/* BLUE PANEL */
+
+.blue-panel{
+    width:450px;
+    height:650px;
+
+    background:#4c6fff;
+
+    padding:60px 45px;
+
+    color:white;
+
+    z-index:2;
+
+    box-shadow:0 10px 30px rgba(76,111,255,0.3);
+}
+
+.blue-panel h1{
+    font-size:60px;
+    line-height:1.1;
+
+    margin-bottom:20px;
+}
+
+.blue-panel p{
+    font-size:20px;
+
+    opacity:0.9;
+}
+
+/* FORM PANEL */
+
+.form-panel{
+    width:500px;
+    height:550px;
+
+    background:white;
+
+    border-radius:0 45px 0px 0;
+
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+
+    padding:50px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* FORM */
+
+.auth-form{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:22px;
+}
+
+.auth-form h2{
+    font-size:48px;
+
+    margin-bottom:10px;
+
+    color:#111;
+}
+
+.auth-form input{
+    width:100%;
+
+    padding:18px;
+
+    border:1px solid #ddd;
+
+    border-radius:14px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+.auth-form input:focus{
+    border-color:#4c6fff;
+    box-shadow:0 0 0 4px rgba(76,111,255,0.1);
+}
+
+.auth-form button{
+    padding:18px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#4c6fff;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.auth-form button:hover{
+    transform:translateY(-2px);
+
+    background:#3558f5;
+}
+
+/* SHOW PASSWORD BUTTON */
+
+.show-password-btn{
+    background:transparent !important;
+
+    color:#4c6fff !important;
+
+    padding:0 !important;
+
+    text-align:right;
+
+    font-size:14px !important;
+
+    margin-top:-10px;
+}
+
+
+.password-input{
+    position:relative;
+
+    width:100%;
+}
+
+.password-input input{
+    width:100%;
+}
+
+.password-input span{
+    position:absolute;
+
+    right:20px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    cursor:pointer;
+
+    color:#888;
+
+    font-size:18px;
+}
+
+.auth-image{
+    width:100%;
+
+    margin-top:40px;
+
+    object-fit:contain;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+    .auth-container {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 24px 16px;
+        gap: 0;
+        overflow-y: auto;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 20px 20px 0 0;
+        padding: 16px 24px;
+        box-shadow: none;
+    }
+
+    .sidebar-icons {
+        flex-direction: row;
+        gap: 32px;
+    }
+
+    .sidebar-item p {
+        font-size: 14px;
+    }
+
+    .logo {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+        border-radius: 10px;
+    }
+
+    .blue-panel {
+        width: 100%;
+        height: auto;
+        padding: 32px 24px;
+        box-shadow: none;
+    }
+
+    .blue-panel h1 {
+        font-size: 36px;
+    }
+
+    .blue-panel p {
+        font-size: 16px;
+    }
+
+    .auth-image {
+        margin-top: 20px;
+        max-height: 180px;
+    }
+
+    .form-panel {
+        width: 100%;
+        height: auto;
+        border-radius: 0 0 20px 20px;
+        padding: 32px 24px;
+        box-shadow: none;
+    }
+
+    .auth-form h2 {
+        font-size: 32px;
+    }
+
+    .auth-form input {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .auth-form button {
+        padding: 15px;
+        font-size: 15px;
+    }
+}
