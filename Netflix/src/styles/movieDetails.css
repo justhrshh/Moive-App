@@ -1,0 +1,359 @@
+/* =========================================
+   movieDetails.css — Cinematic dark theme
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --gold: #e5b840;
+  --gold-dim: rgba(229, 184, 64, 0.15);
+  --red: #e5402a;
+  --bg: #0a0a0f;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #f0ece4;
+  --text-muted: rgba(240, 236, 228, 0.5);
+  --radius: 16px;
+}
+
+/* ---- Page shell ---- */
+.details-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.details-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  /* more saturation + less brightness = richer tones, less muddy grey */
+  filter: blur(22px) saturate(1.4) brightness(0.22);
+  transform: scale(1.1);
+  z-index: 0;
+}
+
+/* primary colour gradient — keeps poster hues alive */
+.details-bg-overlay {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(10, 10, 15, 0.30) 0%,
+      rgba(10, 10, 15, 0.60) 40%,
+      rgba(10, 10, 15, 0.92) 75%,
+      rgba(10, 10, 15, 1.00) 100%
+    );
+  z-index: 1;
+}
+
+/* extra colour mood layer — sits above overlay for a warm/cool split */
+.details-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 0%   0%,   rgba(76, 111, 255, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(180, 60, 120, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 30% at 50%  0%,   rgba(40,  40, 80,  0.20) 0%, transparent 55%);
+}
+
+/* film-grain overlay */
+.details-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.details-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ---- Back button ---- */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  margin-bottom: 40px;
+}
+
+.back-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--gold);
+  transform: translateX(-3px);
+}
+
+/* ---- Card layout ---- */
+.details-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .details-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ---- Poster ---- */
+.poster-wrapper {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+}
+
+.details-poster {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+
+.play-trailer-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0);
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s, background 0.25s;
+  border-radius: var(--radius);
+}
+
+.poster-wrapper:hover .play-trailer-btn {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.play-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #000;
+  padding-left: 4px;
+  box-shadow: 0 0 40px rgba(229, 184, 64, 0.5);
+  transition: transform 0.2s;
+}
+
+.play-trailer-btn:hover .play-icon {
+  transform: scale(1.12);
+}
+
+.play-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ---- Info column ---- */
+.details-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.genre-tag {
+  background: var(--gold-dim);
+  border: 1px solid rgba(229, 184, 64, 0.3);
+  color: var(--gold);
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.details-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.details-tagline {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 0 0 20px;
+  font-weight: 300;
+}
+
+.details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.details-meta span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+.details-meta span:first-child {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.details-meta span:not(:last-child)::after {
+  content: '·';
+  position: absolute;
+  right: -12px;
+  color: var(--border);
+}
+
+.details-overview {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(240, 236, 228, 0.75);
+  margin-bottom: 32px;
+  max-width: 600px;
+}
+
+/* ---- Stats grid ---- */
+.details-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.stat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- CTA button ---- */
+.watch-trailer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: #000;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 8px 32px rgba(229, 184, 64, 0.3);
+}
+
+.watch-trailer-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(229, 184, 64, 0.5);
+  background: #f0c850;
+}
+
+.cta-play-icon {
+  font-size: 16px;
+}
+
+/* ---- Loading / Error ---- */
+.details-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-msg {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+}

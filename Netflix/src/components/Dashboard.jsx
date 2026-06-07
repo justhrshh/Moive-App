@@ -17,7 +17,7 @@ const Dashboard = () => {
       return;
     }
 
-    const fetchMovies = async () => {
+    const fetchMovies = async () => {    
       try {
         const res = await fetch(
           "https://api.themoviedb.org/3/movie/popular?api_key=d4ba99af6d84b94c78b14ebbb2e75b0f"
